@@ -8,7 +8,44 @@ on:
 permissions: {}
 
 jobs:
+  check:
+    name: Check version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      published: ${{ steps.lookup.outputs.published }}
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      # A merge that does not bump the version would otherwise fail, since npm never accepts a version twice
+      - name: Look up the version on npm
+        id: lookup
+        run: |
+          name="$(jq -r .name package.json)"
+          version="$(jq -r .version package.json)"
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --retry 3 --max-time 30 "https://registry.npmjs.org/$name/$version") || {
+            echo "::error::Could not reach the npm registry"
+            exit 1
+          }
+          case "$status" in
+            200)
+              echo "::notice::$name@$version is on npm, so the publish is skipped"
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              ;;
+            404)
+              echo "$name@$version is not on npm"
+              echo "published=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::npm answered $status for $name@$version"
+              exit 1
+              ;;
+          esac
+
   build:
+    needs: check
+    if: needs.check.outputs.published == 'false'
     runs-on: ubuntu-latest
     permissions:
       id-token: write  # Required for OIDC trusted publishing
