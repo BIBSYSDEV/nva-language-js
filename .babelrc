@@ -1,5 +1,5 @@
 {
-  "presets": ["@babel/preset-env"],
+  "presets": [["@babel/preset-env", { "modules": "commonjs" }]],
   "ignore":  ["**/*.test.mjs"],
   "plugins": [
     ["replace-import-extension", { "extMapping": { ".mjs": ".js" }}]
