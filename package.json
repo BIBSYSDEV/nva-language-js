@@ -4,6 +4,11 @@
   "description": "",
   "main": "./dist/LanguageMapper.js",
   "module": "./src/LanguageMapper.mjs",
+  "files": [
+    "dist",
+    "src",
+    "!src/tests"
+  ],
   "scripts": {
     "lint": "eslint . --ext .mjs --ext .js",
     "lint:fix": "npm run lint -- --fix",
