@@ -17,7 +17,7 @@ jobs:
       published: ${{ steps.lookup.outputs.published }}
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A merge that does not bump the version would otherwise fail, since npm never accepts a version twice
       - name: Look up the version on npm
         id: lookup
@@ -52,8 +52,8 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: volta-cli/action@5c175f92dea6f48441c436471e6479dbc192e194
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: volta-cli/action@615a78f6c83e116339c53b94f3f82b4d6c0b7d18 # v5.0.0
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm publish
