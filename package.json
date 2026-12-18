@@ -27,7 +27,7 @@
   "author": "Rurik Thomas Greenall",
   "license": "MIT",
   "volta": {
-    "node": "26.14.0",
+    "node": "26.15.1",
     "npm": "11.21.3"
   },
   "devDependencies": {
