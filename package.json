@@ -31,8 +31,8 @@
     "npm": "11.21.3"
   },
   "devDependencies": {
-    "@babel/cli": "8.1.5",
-    "@babel/core": "8.1.5",
+    "@babel/cli": "8.1.7",
+    "@babel/core": "8.1.7",
     "@babel/preset-env": "8.1.5",
     "babel-plugin-replace-import-extension": "1.1.5",
     "c8": "12.0.0",
